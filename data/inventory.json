@@ -1,0 +1,34 @@
+﻿{
+    "items":  [
+                  {
+                      "id":  "HW-1001",
+                      "history":  [
+
+                                  ],
+                      "category":  "Audio",
+                      "name":  "Wireless Microphone Kit",
+                      "loan":  null,
+                      "serialNumber":  "MIC-2026-001",
+                      "notes":  "Includes receiver and charging cable.",
+                      "location":  "AV Cabinet"
+                  },
+                  {
+                      "id":  "HW-1002",
+                      "history":  [
+
+                                  ],
+                      "category":  "Laptop",
+                      "name":  "Dell Latitude Laptop",
+                      "loan":  {
+                                   "loanedAt":  "2026-05-19",
+                                   "department":  "Training",
+                                   "borrower":  "Sample User",
+                                   "dueAt":  "2026-05-26",
+                                   "purpose":  "Workshop setup"
+                               },
+                      "serialNumber":  "DL-LAT-8891",
+                      "notes":  "Windows 11, power adapter included.",
+                      "location":  "IT Room"
+                  }
+              ]
+}

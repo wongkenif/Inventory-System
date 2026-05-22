@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventory Loan Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Hardware control</p>
+                <h1>Inventory Loan Tracker</h1>
+            </div>
+            <button id="refreshBtn" class="icon-button" type="button" title="Refresh inventory" aria-label="Refresh inventory">
+                <span aria-hidden="true">↻</span>
+            </button>
+        </header>
+
+        <section class="stats" aria-label="Inventory summary">
+            <article>
+                <span id="totalCount">0</span>
+                <p>Total hardware</p>
+            </article>
+            <article>
+                <span id="availableCount">0</span>
+                <p>Available</p>
+            </article>
+            <article>
+                <span id="loanedCount">0</span>
+                <p>Loaned out</p>
+            </article>
+            <article>
+                <span id="overdueCount">0</span>
+                <p>Overdue</p>
+            </article>
+        </section>
+
+        <section class="workspace">
+            <aside class="panel">
+                <div class="panel-heading">
+                    <h2>Add hardware</h2>
+                </div>
+                <form id="itemForm" class="form-stack">
+                    <label>
+                        Name
+                        <input name="name" required placeholder="e.g. Shure handheld microphone">
+                    </label>
+                    <label>
+                        Category
+                        <input name="category" required placeholder="Audio, laptop, camera...">
+                    </label>
+                    <label>
+                        Serial / asset no.
+                        <input name="serialNumber" placeholder="Optional">
+                    </label>
+                    <label>
+                        Storage location
+                        <input name="location" placeholder="Optional">
+                    </label>
+                    <label>
+                        Notes
+                        <textarea name="notes" rows="3" placeholder="Accessories, condition, setup notes..."></textarea>
+                    </label>
+                    <button class="primary" type="submit">Add item</button>
+                </form>
+            </aside>
+
+            <section class="main-panel">
+                <div class="toolbar">
+                    <div class="search-wrap">
+                        <input id="searchInput" type="search" placeholder="Search hardware, borrower, serial no.">
+                    </div>
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All items</option>
+                        <option value="available">Available</option>
+                        <option value="loaned">Loaned out</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+
+                <div id="itemList" class="item-list" aria-live="polite"></div>
+            </section>
+        </section>
+    </main>
+
+    <dialog id="loanDialog">
+        <form id="loanForm" method="dialog" class="dialog-body">
+            <header>
+                <div>
+                    <p class="eyebrow">Loan item</p>
+                    <h2 id="loanTitle">Loan hardware</h2>
+                </div>
+                <button class="icon-button" value="cancel" type="button" id="closeDialog" title="Close" aria-label="Close">×</button>
+            </header>
+            <input type="hidden" name="itemId">
+            <label>
+                Borrower
+                <input name="borrower" required placeholder="Person responsible">
+            </label>
+            <label>
+                Department / team
+                <input name="department" placeholder="Optional">
+            </label>
+            <div class="date-grid">
+                <label>
+                    Loan date
+                    <input name="loanedAt" type="date" required>
+                </label>
+                <label>
+                    Due date
+                    <input name="dueAt" type="date" required>
+                </label>
+            </div>
+            <label>
+                Purpose
+                <textarea name="purpose" rows="3" placeholder="Meeting, event, project..."></textarea>
+            </label>
+            <button class="primary" type="submit">Save loan</button>
+        </form>
+    </dialog>
+
+    <template id="itemTemplate">
+        <article class="item-card">
+            <div class="item-main">
+                <div>
+                    <div class="title-row">
+                        <h3></h3>
+                        <span class="status-pill"></span>
+                    </div>
+                    <p class="meta"></p>
+                </div>
+                <div class="actions"></div>
+            </div>
+            <div class="loan-details"></div>
+        </article>
+    </template>
+
+    <script src="/app.js"></script>
+</body>
+</html>
